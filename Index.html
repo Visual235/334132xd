@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>445123 Letöltés</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap');
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #050505; /* Mély fekete, nem tiszta fekete */
+      font-family: 'Orbitron', monospace, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #00ffffcc; /* Sötétebb neonkék */
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      text-align: center;
+      padding: 20px;
+      user-select: none;
+    }
+
+    h1 {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      text-shadow:
+        0 0 5px #00cccccc,
+        0 0 10px #009999cc,
+        0 0 15px #006666cc;
+    }
+
+    .download-btn {
+      position: relative;
+      padding: 1rem 3rem;
+      font-size: 1.8rem;
+      color: #00cccccc;
+      background: transparent;
+      border: 2px solid #00cccccc;
+      border-radius: 12px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: color 0.3s ease, box-shadow 0.3s ease;
+      box-shadow:
+        0 0 5px #00cccccc,
+        0 0 15px #009999cc;
+    }
+
+    .download-btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: -50%;
+      width: 200%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0, 204, 204, 0.7),
+        transparent
+      );
+      transform: translateY(-50%) skewX(-25deg);
+      transition: all 0.5s ease;
+      pointer-events: none;
+    }
+
+    .download-btn:hover {
+      color: #001818;
+      box-shadow:
+        0 0 20px #00cccccc,
+        0 0 40px #009999cc;
+      background: #00cccccc;
+    }
+
+    .download-btn:hover::before {
+      left: 150%;
+      transition: all 0.5s ease;
+    }
+
+    p.instruction {
+      margin-top: 1.5rem;
+      font-size: 1.2rem;
+      color: #00ccccaa;
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 2.5rem;
+      }
+      .download-btn {
+        font-size: 1.3rem;
+        padding: 0.8rem 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>445123 Letöltés</h1>
+  <button class="download-btn" id="downloadBtn">Letöltés</button>
+  <p class="instruction">Kattints a gombra a fájl letöltőoldalának megnyitásához.</p>
+
+  <script>
+    const fileUrl = "https://www.mediafire.com/file/9zxysaowhtsnc64/445123new.exe/file";
+
+    const btn = document.getElementById('downloadBtn');
+    btn.addEventListener('click', () => {
+      window.open(fileUrl, '_blank');
+    });
+  </script>
+</body>
+</html>
